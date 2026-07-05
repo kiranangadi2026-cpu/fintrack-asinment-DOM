@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack Pro - Personal Finance Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+</head>
+    <link rel="stylesheet" href="style.css">
+<body>
+
+    <!-- ===================== LOGIN PAGE ===================== -->
+    <div id="loginPage">
+        <div class="login-box">
+            <h1>FinTrack Pro</h1>
+            <p>Track where your money goes</p>
+            <input type="text" id="loginName" placeholder="Enter your name">
+            <button onclick="login()">Login</button>
+            <p class="login-note">This is just a demo login, no password needed.</p>
+        </div>
+    </div>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <div id="navbar">
+        <div class="logo">💰 FinTrack Pro</div>
+        <div class="nav-links">
+            <a onclick="showPage('dashboard')">Dashboard</a>
+            <a onclick="showPage('settings')">Settings</a>
+        </div>
+        <div class="nav-actions">
+            <button id="addBtn" onclick="openModal()">+ Add Transaction</button>
+            <button id="logoutBtn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- ===================== DASHBOARD PAGE ===================== -->
+    <div class="page" id="dashboard">
+
+        <div class="cards">
+            <div class="card">
+                <p class="label">Current Balance</p>
+                <p class="value balance-color" id="balanceValue">0</p>
+            </div>
+            <div class="card">
+                <p class="label">Total Income</p>
+                <p class="value income-color" id="incomeValue">0</p>
+            </div>
+            <div class="card">
+                <p class="label">Total Expense</p>
+                <p class="value expense-color" id="expenseValue">0</p>
+            </div>
+            <div class="card">
+                <p class="label">Total Transactions</p>
+                <p class="value" id="countValue">0</p>
+            </div>
+        </div>
+
+        <div class="chart-box">
+            <h3>Cash Flow</h3>
+            <canvas id="cashFlowChart" height="90"></canvas>
+        </div>
+
+        <div class="table-box">
+            <div class="filter-buttons">
+                <button class="active" onclick="setFilter('all', this)">All Types</button>
+                <button onclick="setFilter('income', this)">Income Only</button>
+                <button onclick="setFilter('expense', this)">Expense Only</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionTableBody">
+                    <!-- rows get added here by JS -->
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- ===================== SETTINGS PAGE ===================== -->
+    <div class="page" id="settings">
+        <div class="settings-box">
+            <h3 style="margin-bottom:18px;">Profile & Preferences</h3>
+
+            <label>Display Name</label>
+            <input type="text" id="settingsName" placeholder="Your name">
+
+            <label>Currency</label>
+            <select id="settingsCurrency">
+                <option value="USD">USD - $</option>
+                <option value="EUR">EUR - €</option>
+                <option value="GBP">GBP - £</option>
+                <option value="INR">INR - ₹</option>
+                <option value="JPY">JPY - ¥</option>
+            </select>
+
+            <div class="toggle-row">
+                <label style="margin:0;">Dark Mode</label>
+                <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode()">
+            </div>
+
+            <button class="save-btn" onclick="saveSettings()">Save Settings</button>
+            <button class="reset-btn" onclick="resetAllData()">Reset All Data</button>
+        </div>
+    </div>
+
+    <!-- ===================== ADD TRANSACTION MODAL ===================== -->
+    <div id="modalOverlay" onclick="closeModalOutside(event)">
+        <div class="modal-box">
+            <h3>Add Transaction</h3>
+
+            <label>Type</label>
+            <select id="txnType">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+
+            <label>Description</label>
+            <input type="text" id="txnDesc" placeholder="e.g. Grocery shopping">
+
+            <label>Amount</label>
+            <input type="number" id="txnAmount" placeholder="e.g. 500">
+
+            <label>Date</label>
+            <input type="date" id="txnDate">
+
+            <label>Category</label>
+            <select id="txnCategory">
+                <option>Food & Dining</option>
+                <option>Shopping</option>
+                <option>Recharge & Bills</option>
+                <option>Petrol & Auto</option>
+                <option>Utilities</option>
+                <option>Salary</option>
+                <option>Entertainment</option>
+                <option>Other</option>
+            </select>
+
+            <div class="modal-buttons">
+                <button id="closeModalBtn" onclick="closeModal()">Cancel</button>
+                <button id="saveTransactionBtn" onclick="saveTransaction()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

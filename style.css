@@ -1,0 +1,424 @@
+        /* ---------- basic reset ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* ---------- colors as variables, so dark mode is easy ---------- */
+        body {
+            --bg-color: #f3f4f6;
+            --card-color: #ffffff;
+            --text-color: #1f2937;
+            --border-color: #e5e7eb;
+            --indigo: #4f46e5;
+            --green: #16a34a;
+            --red: #dc2626;
+        }
+
+        body.dark {
+            --bg-color: #0f172a;
+            --card-color: #1e293b;
+            --text-color: #e2e8f0;
+            --border-color: #334155;
+        }
+
+        /* ---------- login page ---------- */
+        #loginPage {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-box {
+            background: var(--card-color);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 320px;
+            text-align: center;
+        }
+
+        .login-box h1 {
+            color: var(--indigo);
+            margin-bottom: 5px;
+        }
+
+        .login-box p {
+            color: gray;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 10px;
+            background: var(--indigo);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .login-note {
+            margin-top: 15px;
+            font-size: 12px;
+            color: gray;
+        }
+
+        /* ---------- navbar ---------- */
+        #navbar {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--indigo);
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+
+        #navbar .logo {
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        #navbar .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        #navbar .nav-links a {
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        #navbar .nav-links a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        #navbar .nav-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        #navbar button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        #addBtn {
+            background: white;
+            color: var(--indigo);
+        }
+
+        #logoutBtn {
+            background: transparent;
+            color: white;
+            border: 1px solid white !important;
+        }
+
+        /* ---------- main content ---------- */
+        .page {
+            display: none;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 90px 20px 40px 20px;
+        }
+
+        /* ---------- summary cards ---------- */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: var(--card-color);
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .card p.label {
+            font-size: 13px;
+            color: gray;
+            margin-bottom: 6px;
+        }
+
+        .card p.value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .balance-color {
+            color: var(--indigo);
+        }
+
+        .income-color {
+            color: var(--green);
+        }
+
+        .expense-color {
+            color: var(--red);
+        }
+
+        /* ---------- chart box ---------- */
+        .chart-box {
+            background: var(--card-color);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .chart-box h3 {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        /* ---------- transactions table ---------- */
+        .table-box {
+            background: var(--card-color);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .filter-buttons button {
+            padding: 6px 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .filter-buttons button.active {
+            background: var(--indigo);
+            color: white;
+            border-color: var(--indigo);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(128, 128, 128, 0.05);
+        }
+
+        .amount-income {
+            color: var(--green);
+            font-weight: 600;
+        }
+
+        .amount-expense {
+            color: var(--red);
+            font-weight: 600;
+        }
+
+        .delete-btn {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .empty-msg {
+            text-align: center;
+            color: gray;
+            padding: 20px;
+        }
+
+        /* ---------- settings page ---------- */
+        .settings-box {
+            background: var(--card-color);
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 450px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .settings-box label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .settings-box input,
+        .settings-box select {
+            width: 100%;
+            padding: 9px;
+            margin-bottom: 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .save-btn {
+            background: var(--indigo);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .reset-btn {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* ---------- modal ---------- */
+        #modalOverlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+
+        .modal-box {
+            background: var(--card-color);
+            padding: 25px;
+            border-radius: 10px;
+            width: 380px;
+        }
+
+        .modal-box h3 {
+            margin-bottom: 15px;
+        }
+
+        .modal-box label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .modal-box input,
+        .modal-box select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        #saveTransactionBtn {
+            background: var(--indigo);
+            color: white;
+        }
+
+        #closeModalBtn {
+            background: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color) !important;
+        }
+
+        /* ---------- responsive ---------- */
+        @media (max-width: 800px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            #navbar .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
